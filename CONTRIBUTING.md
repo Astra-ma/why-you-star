@@ -1,16 +1,24 @@
 # Contributing
 
-## Easiest: leave a comment
+## Easiest: pick from the dropdown
 
-1. Open the pinned issue: **Why did you star? Leave a comment** (Issue #1 after publish).
-2. Write one comment — one sentence is enough.
-3. Done.
+1. Open **[Pick a star reason](https://github.com/Astra-ma/why-you-star/issues/new?template=share-a-reason.yml)**.
+2. Choose one option in the dropdown.
+3. Submit.
 
-No category, no PR, no fork. Maintainers may later copy comments into `reasons/`.
+No comment, no fork, no PR. A bot appends your choice to `reasons/` and refreshes the README chart.
 
-## Optional: structured issue
+Optional fields: repository URL, short note.
 
-Use **Share a star reason** if you want a category + repo link filled in for you.
+## Still works: comment on issue #1
+
+On the [wall issue](https://github.com/Astra-ma/why-you-star/issues/1), leave a comment. Prefer a category tag:
+
+```text
+[Bookmark] save for a Redis GUI later
+```
+
+Without a tag, keywords are used to guess the category (`[Other]` if unsure).
 
 ## Optional: pull request
 
@@ -20,11 +28,10 @@ Add a bullet under the matching file in `reasons/`:
 - I starred [repo](https://github.com/owner/repo) because … — @your-handle
 ```
 
-Each `- ` bullet in `reasons/*.md` is counted automatically. After merge, GitHub Actions refreshes the table and pie chart on the README.
+Each `- ` bullet in `reasons/*.md` is counted automatically.
 
 ## Rules
 
-- Be concrete when you can; naming a repo helps.
 - No spam, ads, or star-trading.
 - Keep it civil.
 - Language: anything; English or Chinese preferred.

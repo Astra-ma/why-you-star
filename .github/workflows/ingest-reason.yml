@@ -1,0 +1,126 @@
+name: Ingest reason
+
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  ingest:
+    if: >
+      (github.event_name == 'issues' &&
+        (contains(join(github.event.issue.labels.*.name, ','), 'reason') ||
+         startsWith(github.event.issue.title, 'reason:'))) ||
+      (github.event_name == 'issue_comment' &&
+       github.event.issue.pull_request == null &&
+       github.event.issue.number == 1 &&
+       github.event.comment.user.type != 'Bot' &&
+       github.event.comment.user.login != 'github-actions[bot]')    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Prepare payload
+        id: prep
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const isIssue = context.eventName === 'issues';
+            const body = isIssue ? context.payload.issue.body || '' : context.payload.comment.body || '';
+            const author = isIssue
+              ? context.payload.issue.user.login
+              : context.payload.comment.user.login;
+            const ref = isIssue
+              ? `#${context.payload.issue.number}`
+              : `#${context.payload.issue.number}-comment-${context.payload.comment.id}`;
+            fs.writeFileSync('body.md', body);
+            core.setOutput('author', author);
+            core.setOutput('ref', ref);
+            core.setOutput('mode', isIssue ? 'issue' : 'comment');
+            core.setOutput('issue_number', String(context.payload.issue.number));
+
+      - name: Append to reasons/ and refresh stats
+        id: ingest
+        run: |
+          python3 scripts/ingest_reason.py \
+            --body-file body.md \
+            --author "${{ steps.prep.outputs.author }}" \
+            --ref "${{ steps.prep.outputs.ref }}" \
+            --mode "${{ steps.prep.outputs.mode }}" | tee ingest.log
+          STEM=$(grep '^stem=' ingest.log | tail -1 | cut -d= -f2)
+          BULLET=$(grep '^bullet=' ingest.log | tail -1 | cut -d= -f2-)
+          echo "stem=$STEM" >> "$GITHUB_OUTPUT"
+          echo "bullet=$BULLET" >> "$GITHUB_OUTPUT"
+
+      - name: Commit
+        run: |
+          if git diff --quiet; then
+            echo "No file changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reasons/ README.md README.zh-CN.md
+          git commit -m "chore: ingest reason ${{ steps.prep.outputs.ref }}"
+          git push
+
+      - name: Reply and close form issues
+        if: steps.prep.outputs.mode == 'issue'
+        env:
+          STEM: ${{ steps.ingest.outputs.stem }}
+          BULLET: ${{ steps.ingest.outputs.bullet }}
+          ISSUE_NUMBER: ${{ steps.prep.outputs.issue_number }}
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const number = Number(process.env.ISSUE_NUMBER);
+            const stem = process.env.STEM;
+            const bullet = process.env.BULLET;
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: number,
+              body: [
+                'Thanks — filed automatically.',
+                '',
+                `- Category: \`${stem}\``,
+                `- Entry: ${bullet}`,
+                '',
+                'Stats chart on the README will update in a moment.',
+              ].join('\n'),
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: number,
+              state: 'closed',
+              state_reason: 'completed',
+            });
+
+      - name: Ack wall comments
+        if: steps.prep.outputs.mode == 'comment'
+        env:
+          STEM: ${{ steps.ingest.outputs.stem }}
+          ISSUE_NUMBER: ${{ steps.prep.outputs.issue_number }}
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const number = Number(process.env.ISSUE_NUMBER);
+            const stem = process.env.STEM;
+            const form = `${context.payload.repository.html_url}/issues/new?template=share-a-reason.yml`;
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: number,
+              body: `Recorded under \`${stem}\` ✅ — next time use the [choice form](${form}) (one dropdown, no typing).`,
+            });

@@ -1,23 +1,12 @@
-# Create this as Issue #1 after publishing, then pin it
+# Optional wall issue (Issue #1) — prefer the dropdown form
 
-**Title:** Why did you star? Leave a comment
+**Preferred:** [Pick a star reason](../issues/new?template=share-a-reason.yml) — one dropdown, auto-filed.
 
-**Body:** (paste below)
+This wall still accepts comments. Use a tag when you can:
 
----
+```text
+[Bookmark] save for later
+```
 
-Share why you star GitHub repos.
-
-**Just leave a comment below.** One sentence is enough. No PR, no template, no category.
-
-Examples:
-
-- Bookmark for later
-- To thank the author
-- I actually use it
-- A friend linked it
-- It made me laugh
-
-Optional: name a specific repo (`owner/repo`).
-
-English / 中文 / any language. By commenting, you agree your text may be copied into this repo under CC0.
+Valid tags: Appreciation, Bookmark, Usage, Recommendation, Learning, Fun, Other  
+（也可用中文：赞赏 / 收藏 / 在用 / 推荐 / 学习 / 好玩 / 其他）

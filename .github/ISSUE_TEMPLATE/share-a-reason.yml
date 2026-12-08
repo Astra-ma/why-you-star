@@ -1,44 +1,48 @@
-name: Share a star reason
-description: Tell us why you starred a GitHub repository
+name: Pick a star reason
+description: Choose why you star — one dropdown, no comment needed. Auto-filed into the repo.
 title: "reason: "
 labels: ["reason"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Pick the reason that fits best. Submit — a bot will add it to `reasons/` and refresh the chart.
+        选择最贴近的原因即可，提交后会自动写入分类文件并更新统计图。
+
   - type: dropdown
     id: category
     attributes:
-      label: Category
-      description: Pick the primary motive
+      label: Why do you star? / 你为什么点 star？
+      description: Required. One choice.
       options:
-        - Appreciation
-        - Bookmark
-        - Usage
-        - Recommendation
-        - Learning
-        - Fun
-        - Other
+        - Appreciation / 赞赏 — thank-you or support the author
+        - Bookmark / 收藏 — save for later
+        - Usage / 在用 — I use it or it solved a problem
+        - Recommendation / 推荐 — someone or a post pointed me here
+        - Learning / 学习 — study the code, architecture, or docs
+        - Fun / 好玩 — joke, delight, clever demo
+        - Other / 其他 — something else
     validations:
       required: true
 
   - type: input
     id: repo
     attributes:
-      label: Repository (optional)
-      description: The repo you starred, if you want to name it
+      label: Repository (optional) / 仓库（可选）
+      description: A specific repo you starred
       placeholder: https://github.com/owner/repo
 
   - type: textarea
-    id: reason
+    id: note
     attributes:
-      label: Why did you star it?
-      description: One concrete reason. English or Chinese is fine.
-      placeholder: I starred … because …
-    validations:
-      required: true
+      label: Extra note (optional) / 补充说明（可选）
+      description: Leave empty if the dropdown is enough. 只选上面一项也可以。
+      placeholder: Optional detail…
 
   - type: checkboxes
     id: publish
     attributes:
-      label: Consent
+      label: Consent / 授权
       options:
-        - label: It’s OK to add this reason to the public `reasons/` files (CC0).
+        - label: OK to add this to the public reasons/ files under CC0
           required: true
