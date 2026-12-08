@@ -95,3 +95,9 @@ Personal note tools help one person remember. This repo helps the community see 
 ## License
 
 [CC0 1.0](./LICENSE) — contributions are dedicated to the public domain.
+
+---
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=Astra-ma/why-you-star&type=Date)](https://star-history.com/#Astra-ma/why-you-star&Date)

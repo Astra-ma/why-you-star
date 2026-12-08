@@ -85,3 +85,9 @@ pie showData
 ## 许可
 
 [CC0 1.0](./LICENSE) — 贡献内容进入公共领域。
+
+---
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=Astra-ma/why-you-star&type=Date)](https://star-history.com/#Astra-ma/why-you-star&Date)
