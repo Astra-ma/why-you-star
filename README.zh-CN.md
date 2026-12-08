@@ -12,12 +12,12 @@ English version: [README.md](./README.md)
 
 ## 如何贡献
 
-1. 用 [**Issue 模板**](../../issues/new/choose) 提交一条原因  
-   **或** 直接 PR，把条目加到 [`reasons/`](./reasons/) 对应分类文件。
-2. 尽量具体：最好写成「我 star 了 X，因为……」。
-3. 一条提交只写一个原因更清晰。
+**最简单：** 在置顶 Issue 下留一条评论  
+→ [Why did you star? Leave a comment](../../issues/1)
 
-格式说明见 [CONTRIBUTING.md](./CONTRIBUTING.md)。
+一句话就行。不用 fork、不用 PR、不用填表。
+
+想写得更完整可以用 [Issue 模板](../../issues/new/choose) 或 PR，见 [CONTRIBUTING.md](./CONTRIBUTING.md)。
 
 ---
 
