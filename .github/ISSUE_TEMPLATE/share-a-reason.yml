@@ -1,0 +1,44 @@
+name: Share a star reason
+description: Tell us why you starred a GitHub repository
+title: "reason: "
+labels: ["reason"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: Pick the primary motive
+      options:
+        - Appreciation
+        - Bookmark
+        - Usage
+        - Recommendation
+        - Learning
+        - Fun
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: repo
+    attributes:
+      label: Repository (optional)
+      description: The repo you starred, if you want to name it
+      placeholder: https://github.com/owner/repo
+
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why did you star it?
+      description: One concrete reason. English or Chinese is fine.
+      placeholder: I starred … because …
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: publish
+    attributes:
+      label: Consent
+      options:
+        - label: It’s OK to add this reason to the public `reasons/` files (CC0).
+          required: true
