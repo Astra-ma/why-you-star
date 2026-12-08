@@ -20,6 +20,8 @@ Add a bullet under the matching file in `reasons/`:
 - I starred [repo](https://github.com/owner/repo) because … — @your-handle
 ```
 
+Each `- ` bullet in `reasons/*.md` is counted automatically. After merge, GitHub Actions refreshes the table and pie chart on the README.
+
 ## Rules
 
 - Be concrete when you can; naming a repo helps.

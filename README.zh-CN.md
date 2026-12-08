@@ -33,6 +33,38 @@ English version: [README.md](./README.md)
 | Fun | 好玩、整活、机智 | [reasons/fun.md](./reasons/fun.md) |
 | Other | 其他 | [reasons/other.md](./reasons/other.md) |
 
+
+<!-- STATS:START -->
+## 实时统计
+
+根据 [`reasons/`](./reasons/) 自动汇总，有新条目时更新。
+
+| 分类 | 数量 | 占比 |
+|---|---:|---:|
+| [赞赏](./reasons/appreciation.md) | 3 | 14.3% |
+| [收藏](./reasons/bookmark.md) | 3 | 14.3% |
+| [在用](./reasons/usage.md) | 3 | 14.3% |
+| [推荐](./reasons/recommendation.md) | 3 | 14.3% |
+| [学习](./reasons/learning.md) | 3 | 14.3% |
+| [好玩](./reasons/fun.md) | 3 | 14.3% |
+| [其他](./reasons/other.md) | 3 | 14.3% |
+| **合计** | **21** | **100%** |
+
+```mermaid
+%%{init: {'theme': 'base'}}%%
+pie showData
+    title 点 star 的原因分布 (n=21)
+    "赞赏" : 3
+    "收藏" : 3
+    "在用" : 3
+    "推荐" : 3
+    "学习" : 3
+    "好玩" : 3
+    "其他" : 3
+```
+
+<!-- STATS:END -->
+
 ---
 
 ## 研究速览

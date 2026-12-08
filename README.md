@@ -33,6 +33,38 @@ Want more structure? Use the [issue template](../../issues/new/choose) or a PR â
 | Fun | Joke repos, clever hacks, pure delight | [reasons/fun.md](./reasons/fun.md) |
 | Other | Anything that doesnâ€™t fit above | [reasons/other.md](./reasons/other.md) |
 
+
+<!-- STATS:START -->
+## Live stats
+
+Auto-updated from [`reasons/`](./reasons/) whenever entries change.
+
+| Category | Count | Share |
+|---|---:|---:|
+| [Appreciation](./reasons/appreciation.md) | 3 | 14.3% |
+| [Bookmark](./reasons/bookmark.md) | 3 | 14.3% |
+| [Usage](./reasons/usage.md) | 3 | 14.3% |
+| [Recommendation](./reasons/recommendation.md) | 3 | 14.3% |
+| [Learning](./reasons/learning.md) | 3 | 14.3% |
+| [Fun](./reasons/fun.md) | 3 | 14.3% |
+| [Other](./reasons/other.md) | 3 | 14.3% |
+| **Total** | **21** | **100%** |
+
+```mermaid
+%%{init: {'theme': 'base'}}%%
+pie showData
+    title Why people star (n=21)
+    "Appreciation" : 3
+    "Bookmark" : 3
+    "Usage" : 3
+    "Recommendation" : 3
+    "Learning" : 3
+    "Fun" : 3
+    "Other" : 3
+```
+
+<!-- STATS:END -->
+
 ---
 
 ## Snapshot from research
