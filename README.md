@@ -12,12 +12,12 @@ GitHub stars are bookmarks, thank-yous, signals of use, and sometimes jokes. Thi
 
 ## How to contribute
 
-**Simplest:** leave a comment on the pinned issue  
-→ [Why did you star? Leave a comment](../../issues/1)
+**Simplest — pick one reason (dropdown, no comment):**  
+→ [Pick a star reason](https://github.com/Astra-ma/why-you-star/issues/new?template=share-a-reason.yml)
 
-One sentence is enough. No fork, no PR, no form.
+Choose a category → Submit. A bot writes it into `reasons/` and updates the chart below.
 
-Want more structure? Use the [issue template](../../issues/new/choose) or a PR — see [CONTRIBUTING.md](./CONTRIBUTING.md).
+Optional: name a repo or add a short note. PR path: [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ---
 

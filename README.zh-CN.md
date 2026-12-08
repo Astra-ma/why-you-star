@@ -12,12 +12,12 @@ English version: [README.md](./README.md)
 
 ## 如何贡献
 
-**最简单：** 在置顶 Issue 下留一条评论  
-→ [Why did you star? Leave a comment](../../issues/1)
+**最简单 — 下拉框选一个原因（不用写评论）：**  
+→ [选择点 star 的原因](https://github.com/Astra-ma/why-you-star/issues/new?template=share-a-reason.yml)
 
-一句话就行。不用 fork、不用 PR、不用填表。
+选分类 → 提交。机器人会写入 `reasons/` 并更新下方统计图。
 
-想写得更完整可以用 [Issue 模板](../../issues/new/choose) 或 PR，见 [CONTRIBUTING.md](./CONTRIBUTING.md)。
+可选填仓库链接或补充说明。PR 方式见 [CONTRIBUTING.md](./CONTRIBUTING.md)。
 
 ---
 
